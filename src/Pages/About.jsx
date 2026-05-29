@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import computerImg from "../assets/computer.avif";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -315,7 +316,7 @@ function About() {
 
             <div className="about-avatar-wrap" ref={headerRightRef}>
               <div className="about-avatar">
-                <img src="src/assets/computer.avif" alt="computer" />
+                <img src={computerImg} alt="computer" />
               </div>
               <div className="avatar-badge">
                 <span className="green-dot" />

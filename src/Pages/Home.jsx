@@ -4,6 +4,7 @@ import About from "./About";
 import Project from "./Project";
 import Contact from "./Contact";
 import Footer from "../Components/Footer";
+import picImg from "../assets/pic.png";
 
 function Home() {
   return (
@@ -22,10 +23,6 @@ function Home() {
         @keyframes fadeSlideUp {
           0%   { opacity: 0; transform: translateY(24px); }
           100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-10px); }
         }
         @keyframes pulse-glow {
           0%, 100% { box-shadow: 0 0 40px rgba(139,92,246,0.2), 0 0 80px rgba(96,165,250,0.1); }
@@ -165,18 +162,18 @@ function Home() {
 
         .avatar-wrap { flex-shrink: 0; position: relative; }
         .avatar-card {
-          width: 300px; height: 340px;
+          width: 300px; height: 400px;
           border-radius: 24px;
           border: 1px solid rgba(255,255,255,0.08);
           overflow: hidden;
-          animation: float 5s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+          box-shadow: 0 0 40px rgba(139,92,246,0.2), 0 0 80px rgba(96,165,250,0.1);
         }
         .avatar-inner {
           width: 100%; height: 100%;
           background: linear-gradient(145deg, rgba(139,92,246,0.08), rgba(96,165,250,0.05), rgba(52,211,153,0.04));
           display: flex; align-items: center; justify-content: center;
         }
-        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
         .dot-grid {
           position: absolute; bottom: -20px; right: -20px;
           width: 80px; height: 80px;
@@ -190,7 +187,6 @@ function Home() {
           background-size: 12px 12px; z-index: -1;
         }
 
-        /* ── RESPONSIVE ── */
         @media (max-width: 900px) {
           .home-inner {
             flex-direction: column-reverse;
@@ -199,10 +195,7 @@ function Home() {
             min-height: auto;
             gap: 2rem;
           }
-          .avatar-card {
-            width: 200px;
-            height: 220px;
-          }
+          .avatar-card { width: 200px; height: 220px; }
           .desc-text { max-width: 100%; }
         }
 
@@ -269,7 +262,7 @@ function Home() {
             <div className="dot-grid-tl" />
             <div className="avatar-card">
               <div className="avatar-inner">
-                <img src="src/assets/pic.png" alt="mypic" />
+                <img src={picImg} alt="mypic" />
               </div>
             </div>
             <div className="dot-grid" />

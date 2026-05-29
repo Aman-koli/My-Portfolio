@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import projectImg from "../assets/project.PNG";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,7 +12,7 @@ const projects = [
     title: "Proof of Work",
     subtitle: "AI-Powered Web Application",
     desc: "A full-stack intelligent web application built with React and Django. Features real-time AI responses, user authentication, clean dashboard UI, and cloud deployment on AWS. Built to solve real-world problems using modern GenAI technologies.",
-    image: "/src/assets/project.PNG",
+    image: projectImg,
     tech: ["React", "Django", "Python", "AWS", "Tailwind", "MySQL"],
     github: "#",
     live: "#",

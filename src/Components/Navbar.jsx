@@ -16,7 +16,6 @@ function Navbar() {
   const [darkMode, setDarkMode] = useState(false);
   const location = useLocation();
 
-  // Dark mode toggle — adds/removes class on <html>
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add("dark-mode");
@@ -132,15 +131,55 @@ function Navbar() {
         .nav-link:hover { color: #fff; }
         .nav-link-active { color: #fff !important; }
 
-        .hamburger-btn {
+        /* ── MOBILE NAV WRAPPER ── */
+        .mobile-nav-wrapper {
           display: none;
+          position: fixed;
+          top: 0; left: 0; right: 0;
+          z-index: 10000;
+          padding: 16px 20px;
+          justify-content: space-between;
+          align-items: center;
+          background: transparent;
+          transition: padding 0.4s ease;
+        }
+
+        /* Logo pill on mobile */
+        .mobile-logo {
+          font-weight: 800;
+          font-size: 18px;
+          color: #fff;
+          letter-spacing: -0.5px;
+          background: rgba(0,0,0,0.5);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(255,255,255,0.1);
+          padding: 8px 18px;
+          border-radius: 14px;
+        }
+
+        /* Right side controls pill */
+        .mobile-controls {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background: rgba(0,0,0,0.5);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(255,255,255,0.1);
+          padding: 8px 14px;
+          border-radius: 14px;
+        }
+
+        /* Hamburger */
+        .hamburger-btn {
+          display: flex;
           flex-direction: column;
           gap: 5px;
           cursor: pointer;
-          padding: 10px 16px;
           background: transparent;
           border: none;
-          z-index: 10001;
+          padding: 2px;
         }
         .hamburger-line {
           width: 22px;
@@ -148,6 +187,7 @@ function Navbar() {
           background: #fff;
           border-radius: 2px;
           transition: all 0.3s ease;
+          display: block;
         }
         .hamburger-btn.open .hamburger-line:nth-child(1) {
           transform: translateY(7px) rotate(45deg);
@@ -159,31 +199,43 @@ function Navbar() {
           transform: translateY(-7px) rotate(-45deg);
         }
 
-        .mobile-nav-wrapper {
-          display: none;
-          position: fixed;
-          top: 0; left: 0; right: 0;
-          z-index: 9999;
-          padding-top: ${scrolled ? "10px" : "20px"};
-          transition: padding 0.4s ease;
-          justify-content: space-between;
-          align-items: flex-start;
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-
+        /* ── MOBILE MENU OVERLAY ── */
         .mobile-menu-overlay {
           position: fixed;
           inset: 0;
           background: rgba(6,6,6,0.97);
           backdrop-filter: blur(20px);
-          z-index: 9998;
+          -webkit-backdrop-filter: blur(20px);
+          z-index: 9999;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           gap: 8px;
         }
+
+        /* Close button inside overlay */
+        .mobile-close-btn {
+          position: absolute;
+          top: 20px;
+          right: 20px;
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(255,255,255,0.06);
+          color: #fff;
+          font-size: 20px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.2s;
+        }
+        .mobile-close-btn:hover {
+          background: rgba(255,255,255,0.12);
+        }
+
         .mobile-nav-link {
           font-size: 2rem;
           font-weight: 700;
@@ -205,12 +257,12 @@ function Navbar() {
           .mobile-nav-wrapper { display: flex; }
         }
         @media (min-width: 769px) {
-          .hamburger-btn { display: none !important; }
+          .mobile-nav-wrapper { display: none !important; }
           .mobile-menu-overlay { display: none !important; }
         }
       `}</style>
 
-      {/* Desktop Navbar */}
+      {/* ── DESKTOP NAVBAR ── */}
       <motion.div
         className="desktop-nav"
         initial={{ y: -80, opacity: 0 }}
@@ -256,7 +308,6 @@ function Navbar() {
             </NavLink>
           ))}
 
-          {/* ── DARK / LIGHT TOGGLE ── */}
           <div style={{ paddingLeft: "10px", paddingRight: "4px", display: "flex", alignItems: "center" }}>
             <button
               className={`theme-toggle ${darkMode ? "dark" : ""}`}
@@ -272,25 +323,25 @@ function Navbar() {
         </nav>
       </motion.div>
 
-      {/* Mobile Navbar */}
+      {/* ── MOBILE NAVBAR ── */}
       <div className="mobile-nav-wrapper">
+        {/* Logo */}
         <motion.div
+          className="mobile-logo"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          style={{
-            fontWeight: 800,
-            fontSize: "18px",
-            color: "#fff",
-            letterSpacing: "-0.5px",
-            paddingTop: "4px",
-          }}
         >
           Aman
         </motion.div>
 
-        {/* Mobile: toggle + hamburger */}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        {/* Controls: theme toggle + hamburger — inside one pill */}
+        <motion.div
+          className="mobile-controls"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+        >
           <button
             className={`theme-toggle ${darkMode ? "dark" : ""}`}
             onClick={() => setDarkMode(!darkMode)}
@@ -310,23 +361,32 @@ function Navbar() {
             <div className="hamburger-line" />
             <div className="hamburger-line" />
           </button>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* ── MOBILE MENU OVERLAY ── */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             className="mobile-menu-overlay"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
+            {/* X close button */}
+            <button
+              className="mobile-close-btn"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
+
             {navLinks.map(({ to, label, end }, i) => (
               <motion.div
                 key={to}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
               >

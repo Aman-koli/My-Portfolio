@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "./Components/Navbar";
 import Routing from "./Router/Routing";
+import AI_Chatbot from "./Components/AI_Chatbot";
 import { BrowserRouter } from "react-router-dom";
 
 const WavyBackground = () => (
@@ -31,15 +32,32 @@ const WavyBackground = () => (
 );
 
 function App() {
+  useEffect(() => {
+    // Neko cat load karo
+    const script = document.createElement("script");
+    script.src = "https://unpkg.com/neko.js/dist/neko.min.js";
+    script.async = true;
+    script.onload = () => {
+      new window.Neko({
+        nekoSpeed: 10,
+      });
+    };
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <div className="relative min-h-screen text-white">
         <WavyBackground />
         <Navbar />
-        {/* pt-16 on mobile (hamburger bar), pt-32 on desktop */}
         <div className="pt-16 md:pt-32 px-0">
           <Routing />
         </div>
+        <AI_Chatbot />
       </div>
     </BrowserRouter>
   );
