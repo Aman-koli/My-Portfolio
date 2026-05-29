@@ -89,12 +89,10 @@ export default function AI_Chatbot() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
 
-        /* ✅ FIX: z-index 999 rakha — navbar (1000+) ke neeche rahega */
         .aichat-toggle {
           position: fixed; bottom: 30px; right: 30px; z-index: 999;
           width: 60px; height: 60px; border-radius: 20px;
-          border: 1px solid rgba(124,77,255,0.25);
-          background: #0e0e1a;
+          border: 1px solid rgba(124,77,255,0.25); background: #0e0e1a;
           cursor: pointer; display: flex; align-items: center; justify-content: center;
           box-shadow: 0 8px 32px rgba(124,77,255,0.35), 0 0 0 1px rgba(120,80,255,0.1);
           overflow: hidden; transition: box-shadow 0.3s;
@@ -105,18 +103,23 @@ export default function AI_Chatbot() {
         .aichat-glow {
           position: absolute; width: 40px; height: 40px; border-radius: 50%;
           background: radial-gradient(circle, rgba(124,77,255,0.5), transparent 70%);
-          filter: blur(8px);
-          animation: pulse-glow 2s ease-in-out infinite;
+          filter: blur(8px); animation: pulse-glow 2s ease-in-out infinite;
         }
         @keyframes pulse-glow {
           0%, 100% { transform: scale(1); opacity: 0.6; }
           50% { transform: scale(1.4); opacity: 1; }
         }
 
-        /* ✅ FIX: z-index 998 — navbar ke neeche */
+        /* ✅ KEY FIX: max-height use karo taaki navbar tak na pahunche */
         .aichat-window {
-          position: fixed; bottom: 104px; right: 30px; z-index: 998;
-          width: 360px; height: 560px; border-radius: 24px;
+          position: fixed;
+          bottom: 104px;
+          right: 30px;
+          z-index: 999;
+          width: 360px;
+          height: 560px;
+          max-height: calc(100vh - 160px); /* ✅ navbar + toggle ke beech fit rahega */
+          border-radius: 24px;
           background: #080810;
           border: 1px solid rgba(124,77,255,0.18);
           box-shadow: 0 32px 80px rgba(0,0,0,0.85), 0 0 0 1px rgba(120,80,255,0.07), inset 0 1px 0 rgba(255,255,255,0.04);
@@ -125,8 +128,7 @@ export default function AI_Chatbot() {
         }
 
         .aichat-header {
-          padding: 16px 18px;
-          background: #0e0e1a;
+          padding: 16px 18px; background: #0e0e1a;
           border-bottom: 1px solid rgba(255,255,255,0.05);
           display: flex; align-items: center; gap: 12px;
           position: relative; overflow: hidden; flex-shrink: 0;
@@ -182,10 +184,8 @@ export default function AI_Chatbot() {
           color: #fff; box-shadow: 0 4px 20px rgba(124,77,255,0.4);
         }
         .msg-bot {
-          border-radius: 18px 18px 18px 4px;
-          background: #13131f; color: #e8e4ff;
-          border: 1px solid rgba(255,255,255,0.06);
-          box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+          border-radius: 18px 18px 18px 4px; background: #13131f; color: #e8e4ff;
+          border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.4);
         }
 
         .typing-wrap { display: flex; align-items: flex-end; gap: 8px; }
